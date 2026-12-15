@@ -182,6 +182,18 @@ re-provisions itself when it starts.
 
 [go-saml-github]: <https://github.com/uoregon-libraries/go-saml>
 
+### Testing SSR
+
+This is probably obvious to smarter people than I, but if you want to verify SSR is configured correctly for item pages, you can do this:
+
+```bash
+curl -s localhost:8080/items/6f40c936-7647-4972-a5a5-80a12fb41a9d \
+        | grep -cE '<ds-(untyped-item|publication)[ >]'
+```
+
+The grep is optional, it's just a quick way to count the number of tags for the
+item itself (usually 1, but it'll be 0 if something's busted).
+
 ### Create local admin
 
 You'll probably want a local admin for easier access. It logs in with a
