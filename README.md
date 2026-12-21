@@ -25,6 +25,24 @@ If you're seeing odd issues when you build and run the stack, consider forcibly
 resetting the state of those repos (e.g., `git clean`, `git reset --hard`,
 etc.) and doing a full image rebuild.
 
+## Configure
+
+You must configure your stack, dev or prod, *before* you can build images.
+
+Copy `.env.example` to `.env` and edit it. This is **mandatory**. All
+per-environment settings live in `.env`, and you need to understand them and
+set them for your setup. **Note**: variables exported in your shell override
+`.env` values silently. For dev systems where the environment can be easily
+polluted, be careful to check for collisions.
+
+A `compose.override.yml` is optional and only needed for structural changes:
+angular's live-reload, volume overrides, etc. See
+`compose.override.example.yml`.
+
+One-off / temporary Caddy rules are dropped into the `caddy-conf` volume,
+applied with a restart or reload of the `web` service. See
+[docs/caddy-drop-ins.md](docs/caddy-drop-ins.md).
+
 ## Build images
 
 Build the images, e.g., `docker compose build`. This can take a long time....
@@ -212,22 +230,6 @@ custom submission form fields:
 ```bash
 docker compose --profile tools run --rm --no-deps cli registry-loader -m /usr/local/dspace/config/registries/local-types.xml
 ```
-
-### Configure
-
-Copy `.env.example` to `.env` and edit it. This is **mandatory**. All
-per-environment settings live in `.env`, and you need to understand them and
-set them for your setup. **Note**: variables exported in your shell override
-`.env` values silently. For dev systems where the environment can be easily
-polluted, be careful to check for collisions.
-
-A `compose.override.yml` is optional and only needed for structural changes:
-angular's live-reload, volume overrides, etc. See
-`compose.override.example.yml`.
-
-One-off / temporary Caddy rules are dropped into the `caddy-conf` volume,
-applied with a restart or reload of the `web` service. See
-[docs/caddy-drop-ins.md](docs/caddy-drop-ins.md).
 
 ### Start it up!
 
